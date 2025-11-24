@@ -8,6 +8,7 @@ import { Box, Typography, Button, Grid, CardMedia, Paper, CircularProgress } fro
 import toast from 'react-hot-toast';
 import { addToCart } from '../redux/features/cartSlice';
 import { RootState, AppDispatch } from '../redux/features/store';
+import { getProductImage } from '../utils/imageUtils';
 
 interface Product {
   id: string | number;
@@ -93,7 +94,7 @@ const ProductDetail: React.FC = () => {
           <Grid item xs={12} md={5}>
             <CardMedia
               component="img"
-              image={product.image || product.images?.[0]?.imageDetails?.path || '/images/default.jpg'}
+              image={getProductImage(product) || '/images/default.jpg'}
               alt={product.name}
               sx={{
                 borderRadius: 2,

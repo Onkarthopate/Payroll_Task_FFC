@@ -50,6 +50,18 @@ const Navbar: React.FC = () => {
             Categories
           </Button>
 
+          <Button
+            color="inherit"
+            sx={{
+              textTransform: 'none',
+              ":hover": { textDecoration: 'underline' }
+            }}
+            onClick={() => router.push('/products')}
+          >
+            Products
+          </Button>
+          
+
           <IconButton
             color="inherit"
             onClick={() => router.push('/cart')}

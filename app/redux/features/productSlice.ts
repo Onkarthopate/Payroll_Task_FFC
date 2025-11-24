@@ -52,6 +52,7 @@ export const addProductToCart = createAsyncThunk<any, Product, { rejectValue: an
   }
 );
 
+
 const productSlice = createSlice({
   name: 'products',
   initialState,

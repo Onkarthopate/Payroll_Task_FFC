@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { Box, Typography, Paper, Button, Grid, CardMedia, Divider } from '@mui/material';
 import { useRouter } from 'next/navigation';
 import { Product } from '../Type/Type';
+import { getProductImage } from '../utils/imageUtils';
 
 const BuyNowPage: React.FC = () => {
   const [product, setProduct] = useState<Product | null>(null);
@@ -22,7 +23,7 @@ const BuyNowPage: React.FC = () => {
     alert('Order placed successfully!');
     localStorage.removeItem('buyNowProduct');
     localStorage.removeItem('buyNowCart');
-    router.push('/categories'); // redirect to order summary
+    router.push('/products'); // redirect to order summary
   };
 
   const total = cartItems
@@ -45,7 +46,7 @@ const BuyNowPage: React.FC = () => {
             <Grid item xs={12} md={4}>
               <CardMedia
                 component="img"
-                image={product.image || '/images/default.jpg'}
+                image={getProductImage(product) || '/images/default.jpg'}
                 alt={product.name}
                 sx={{ borderRadius: 2, height: 250, objectFit: 'cover' }}
               />
@@ -78,7 +79,7 @@ const BuyNowPage: React.FC = () => {
                 <Grid item xs={3}>
                   <CardMedia
                     component="img"
-                    image={item.image || '/images/default.jpg'}
+                    image={getProductImage(product) || '/images/default.jpg'}
                     alt={item.name}
                     sx={{ borderRadius: 2, height: 100, objectFit: 'cover' }}
                   />

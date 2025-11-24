@@ -23,6 +23,7 @@ import {
 import toast from 'react-hot-toast';
 import { RootState, AppDispatch } from '../redux/features/store';
 import { CartItem } from '../Type/Type';
+import { getProductImage } from '../utils/imageUtils';
 
 const CheckoutPage: React.FC = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -69,7 +70,7 @@ const CheckoutPage: React.FC = () => {
     (sum, item) =>
       sum +
       (((Number(item.price) || 0) * Number(item.quantity || 1)) * (Number(item.discount) || 0.2)) /
-        100,
+      100,
     0
   );
 
@@ -105,7 +106,7 @@ const CheckoutPage: React.FC = () => {
             variant="contained"
             color="warning"
             sx={{ borderRadius: 2, px: 4 }}
-            onClick={() => router.push('/categories')}
+            onClick={() => router.push('/products')}
           >
             Shop Now
           </Button>
@@ -120,7 +121,7 @@ const CheckoutPage: React.FC = () => {
               >
                 <CardMedia
                   component="img"
-                  image={item.image || '/images/default.jpg'}
+                  image={getProductImage(item?.images) || '/images/default.jpg'}
                   alt={item.name}
                   sx={{ width: 120, height: 120, borderRadius: 2, objectFit: 'cover', mr: 2 }}
                 />
